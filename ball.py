@@ -3,7 +3,7 @@ import common
 import random
 
 class Ball:
-    def __init__(self):
+    def __init__(self, start_x=None, start_y=None):
         self.image = load_image('ball21x21.png')
         self.x = random.randrange(50, common.court.w - 50)
         self.y = random.randrange(50, common.court.h - 50)
@@ -12,4 +12,6 @@ class Ball:
         pass
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        self.image.draw(sx, sy)
