@@ -35,6 +35,10 @@ def init():
         ball = Ball(random.randrange(50, common.court.w - 50), random.randrange(50, common.court.h - 50))
         game_world.add_object(ball, 1)
 
+    game_world.add_collision_pair(common.boy, ball, None)
+    for ball in game_world.world[1]:
+        game_world.add_collision_pair('boy:ball', common.boy, ball)
+
 
 def finish():
     game_world.clear()
